@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запитване | Берковска Духова Музика</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="pletenitsa-border"></div>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-contact">
+                <a href="tel:+35995388221">📞 +359 953 882 21</a>
+                <a href="mailto:info@showbdm.com">✉️ info@showbdm.com</a>
+            </div>
+            <span>📍 гр. Берковица, България</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo-area">
+                <img src="logo.png" alt="Лого Берковска Духова Музика">
+                <div class="logo-text">
+                    <span class="name">Берковска духова музика</span>
+                    <span class="subtitle">от 1902 г.</span>
+                </div>
+            </a>
+            <nav id="mainNav">
+                <a href="index.html">Начало</a>
+                <a href="zanash.html">За нас</a>
+                <a href="galeriya.html">Галерия</a>
+                <a href="zapytvanie.html" class="active">Запитване</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Свържете се с нас</h1>
+            <p>Поръчайте БДМ за вашето събитие</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Лява колона: Информация -->
+                <div class="contact-info fade-in-left">
+                    <h3>Контактна информация</h3>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"/></svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+35995388221">+359 953 882 21</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Имейл</h4>
+                            <p><a href="mailto:info@showbdm.com">info@showbdm.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Локация</h4>
+                            <p>гр. Берковица, обл. Монтана, България</p>
+                        </div>
+                    </div>
+
+                    <div class="ornament-divider">
+                        <div class="line"></div>
+                        <div class="diamond"></div>
+                        <div class="line"></div>
+                    </div>
+
+                    <h3>Какво изпълняваме</h3>
+                    <ul style="margin-top: 12px; padding-left: 20px;">
+                        <li>Сватби и кръщенета</li>
+                        <li>Общински и държавни празници</li>
+                        <li>Фестивали и народни събори</li>
+                        <li>Частни тържества и корпоративни събития</li>
+                        <li>Телевизионни и театрални постановки</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 0.95rem; color: var(--text-light);">
+                        Репертоарът ни обхваща автентичен и обработен фолклор, маршове, класически пиеси и съвременни хитове. Оркестърът е оборудван с професионални инструменти и озвучителна система.
+                    </p>
+                </div>
+
+                <!-- Дясна колона: Форма -->
+                <div class="contact-form-wrapper fade-in-right">
+                    <div id="contactFormContainer">
+                        <h3>Изпратете запитване</h3>
+                        <p>Попълнете формата и ще се свържем с вас в рамките на 24 часа.</p>
+                        
+                        <form id="inquiryForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Име <span class="required">*</span></label>
+                                    <input type="text" id="name" name="name" required placeholder="Вашето име">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Телефон <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+359 ...">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Имейл</label>
+                                <input type="email" id="email" name="email" placeholder="email@example.com">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventType">Вид събитие <span class="required">*</span></label>
+                                    <select id="eventType" name="eventType" required>
+                                        <option value="">Изберете...</option>
+                                        <option value="сватба">Сватба / Кръщене</option>
+                                        <option value="празник">Общински / Държавен празник</option>
+                                        <option value="фестивал">Фестивал / Събор</option>
+                                        <option value="частно">Частно тържество</option>
+                                        <option value="корпоративно">Корпоративно събитие</option>
+                                        <option value="друго">Друго</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date">Дата на събитието</label>
+                                    <input type="date" id="date" name="date">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Допълнителна информация</label>
+                                <textarea id="message" name="message" placeholder="Място, предпочитани песните, специални изисквания..."></textarea>
+                            </div>
+
+                            <div class="form-submit">
+                                <button type="submit" class="btn btn-primary">Изпрати запитване</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="successMessage" class="form-success">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <h4>Запитването е изпратено!</h4>
+                        <p>Благодарим Ви! Ще се свържем с Вас на предоставения телефон в най-кратки срокове за потвърждение.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="БДМ">
+                        <span>Берковска Духова Музика</span>
+                    </div>
+                    <p>Един от най-старите оркестри по нашите земи. Носители на традиция, създатели на празник, вдъхновители на поколения.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Начало</a></li>
+                        <li><a href="zanash.html">За нас</a></li>
+                        <li><a href="galeriya.html">Галерия</a></li>
+                        <li><a href="zapytvanie.html">Запитване</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul>
+                        <li><a href="tel:+35995388221">+359 953 882 21</a></li>
+                        <li><a href="mailto:info@showbdm.com">info@showbdm.com</a></li>
+                        <li><span style="color:rgba(255,255,255,0.6)">гр. Берковица, България</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Берковска духова музика. Всички права запазени.</span>
+                <span>Изработено с ❤️ за българската традиция</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === Mobile Menu ===
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('mainNav');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            nav.classList.toggle('open');
+        });
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                nav.classList.remove('open');
+            });
+        });
+
+        // === Form Validation & Submission ===
+        const form = document.getElementById('inquiryForm');
+        const formContainer = document.getElementById('contactFormContainer');
+        const successMsg = document.getElementById('successMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const eventType = document.getElementById('eventType').value;
+            
+            if (!name || !phone || !eventType) {
+                alert('Моля, попълнете задължителните полета (Име, Телефон, Вид събитие).');
+                return;
+            }
+
+            // Симулация на изпращане
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Изпращане...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                formContainer.style.display = 'none';
+                successMsg.classList.add('show');
+                successMsg.style.animation = 'fadeIn 0.5s ease';
+                
+                // Прокрутка до съобщението
+                successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 800);
+        });
+
+        // === Scroll Animations ===
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

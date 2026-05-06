@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерия | Берковска Духова Музика</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* === ФОРСИРАНЕ: Надписите да се виждат винаги === */
+        .gallery-item .overlay {
+            opacity: 1 !important;
+            background: linear-gradient(to top, rgba(74, 16, 25, 0.92) 0%, rgba(74, 16, 25, 0.5) 50%, transparent 100%);
+            padding: 28px 16px 16px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+        .overlay .caption {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            line-height: 1.3;
+        }
+        .overlay .caption small {
+            display: block;
+            color: #E8D48B;
+            font-size: 0.82rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* === ЛАЙТБОКС РЕДИЗАЙН === */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.96);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+
+        .lightbox-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 92vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-image-box {
+            position: relative;
+            max-width: 100%;
+            max-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-image-box img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.75);
+            display: block;
+        }
+
+        .lightbox-caption {
+            margin-top: 18px;
+            color: #fff;
+            font-size: 1.15rem;
+            text-align: center;
+            max-width: 80%;
+        }
+        .lightbox-caption small {
+            display: block;
+            color: #E8D48B;
+            margin-top: 6px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Стрелки */
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            background: rgba(107, 29, 42, 0.85);
+            border: 2px solid #C9A84C;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+        .lightbox-nav:hover {
+            background: #6B1D2A;
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+        }
+        .lightbox-nav svg { fill: #E8D48B; transition: fill 0.25s; }
+        .lightbox-nav:hover svg { fill: #fff; }
+        .lightbox-prev { left: -75px; }
+        .lightbox-next { right: -75px; }
+
+        /* Бутон X за затваряне */
+        .lightbox-close {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 50px;
+            height: 50px;
+            background: #4A1019;
+            border: 2px solid #C9A84C;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 100001;
+            padding: 0;
+            line-height: 1;
+        }
+        .lightbox-close svg { fill: #fff; width: 24px; height: 24px; }
+        .lightbox-close:hover {
+            background: #C9A84C;
+            border-color: #C9A84C;
+            transform: rotate(90deg) scale(1.05);
+        }
+        .lightbox-close:hover svg { fill: #4A1019; }
+
+        /* Мобилна адаптация */
+        @media (max-width: 768px) {
+            .lightbox-wrapper { max-width: 100vw; padding: 0 10px; }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+            .lightbox-nav { width: 46px; height: 46px; }
+            .lightbox-close { top: 14px; right: 14px; background: rgba(0,0,0,0.7); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pletenitsa-border"></div>
+    
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-contact">
+                <a href="tel:+35995388221">📞 +359 953 882 21</a>
+                <a href="mailto:info@showbdm.com">✉️ info@showbdm.com</a>
+            </div>
+            <span>📍 гр. Берковица, България</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo-area">
+                <img src="logo.png" alt="Лого Берковска Духова Музика">
+                <div class="logo-text">
+                    <span class="name">Берковска духова музика</span>
+                    <span class="subtitle">от 1902 г.</span>
+                </div>
+            </a>
+            <nav id="mainNav">
+                <a href="index.html">Начало</a>
+                <a href="zanash.html">За нас</a>
+                <a href="galeriya.html" class="active">Галерия</a>
+                <a href="zapytvanie.html">Запитване</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Моменти от сцената</h1>
+            <p>Фестивали · Концерти · Телевизия · Тържества</p>
+        </div>
+    </section>
+
+    <section class="gallery-content">
+        <div class="container">
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Всички</button>
+                <button class="filter-btn" data-filter="concert">Концерти</button>
+                <button class="filter-btn" data-filter="tv">Телевизия</button>
+                <button class="filter-btn" data-filter="festival">Фестивали</button>
+                <button class="filter-btn" data-filter="stage">Сцени</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in" data-category="concert">
+                    <img src="https://static.wixstatic.com/media/520fb7_52d2e27e8c6048c79ad7af8370c4fa62~mv2.jpg/v1/fill/w_636,h_414,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-foto-2018_edited.jpg" alt="Групов портрет 2018">
+                    <div class="overlay"><div class="caption">Групов портрет<small>2018 г.</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="tv">
+                    <img src="https://static.wixstatic.com/media/520fb7_93a0533527554e7baf48a0be36b4e0d5~mv2.jpg/v1/fill/w_568,h_422,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/%D0%91%D0%94%D0%9C%20-%20%D0%91%D0%9D%D0%A2%2031_12_2019.jpg" alt="БНТ 31.12.2019">
+                    <div class="overlay"><div class="caption">Новогодишна програма БНТ<small>31.12.2019</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="tv">
+                    <img src="https://static.wixstatic.com/media/520fb7_4a3765d650f64b53887ebb7b67c2f593~mv2.jpg/v1/crop/x_28,y_150,w_1528,h_830/fill/w_606,h_336,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM%20-%20Adelina%20-%20BNT1.jpg" alt="Денят започва с Георги Любенов">
+                    <div class="overlay"><div class="caption">Денят започва с Георги Любенов<small>БНТ</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="stage">
+                    <img src="https://static.wixstatic.com/media/520fb7_90e0923863624a21b407ac6fb09a9ad1~mv2.jpg/v1/fill/w_474,h_296,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gorizia_182-BDM-na%20scena.jpg" alt="На сцена в Гориция">
+                    <div class="overlay"><div class="caption">Международен фестивал<small>Гориция, Италия</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="festival">
+                    <img src="https://static.wixstatic.com/media/520fb7_eb76e135e6544b53926378894dc89be9~mv2.jpg/v1/crop/x_238,y_159,w_996,h_865/fill/w_530,h_464,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-Vetrove-Bistritsa-fart.jpg" alt="Ветрове Бистрица">
+                    <div class="overlay"><div class="caption">Проект "Ветрове"<small>Съвместно изпълнение</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="tv">
+                    <img src="https://static.wixstatic.com/media/520fb7_0689081560f342dfb03d07b5e69ac635~mv2.jpg/v1/fill/w_748,h_348,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/%25D0%2591%25D0%2594%25D0%259C%2520%25D0%25A1%25D0%25BB%25D0%25B0%25.jpg" alt="Шоуто на Слави">
+                    <div class="overlay"><div class="caption">Гостуване в "Шоуто на Слави"<small>бТВ</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="concert">
+                    <img src="https://static.wixstatic.com/media/520fb7_f2149994da7b41a89fb565eed8472e77~mv2.jpg/v1/fill/w_680,h_448,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-NDK-rep-2009.jpg" alt="НДК 2009">
+                    <div class="overlay"><div class="caption">Репетиция в НДК<small>2009 г.</small></div></div>
+                </div>
+
+                <div class="gallery-item fade-in" data-category="stage">
+                    <img src="https://static.wixstatic.com/media/520fb7_b669ae0bbfdc4800bee5da7c91f65536~mv2.jpg/v1/fill/w_644,h_392,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gorizia_002-Krasi.jpg" alt="Красимир Цветков">
+                    <div class="overlay"><div class="caption">Ръководител Красимир Цветков<small>На диригентската кука</small></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЛАЙТБОКС -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Затвори">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <div class="lightbox-wrapper">
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предишна">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <div class="lightbox-image-box">
+                <img id="lightboxImg" src="" alt="Галерийна снимка">
+            </div>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следваща">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="БДМ">
+                        <span>Берковска Духова Музика</span>
+                    </div>
+                    <p>Един от най-старите оркестри по нашите земи. Носители на традиция, създатели на празник, вдъхновители на поколения.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Начало</a></li>
+                        <li><a href="zanash.html">За нас</a></li>
+                        <li><a href="galeriya.html">Галерия</a></li>
+                        <li><a href="zapytvanie.html">Запитване</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul>
+                        <li><a href="tel:+35995388221">+359 953 882 21</a></li>
+                        <li><a href="mailto:info@showbdm.com">info@showbdm.com</a></li>
+                        <li><span style="color:rgba(255,255,255,0.6)">гр. Берковица, България</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Берковска духова музика. Всички права запазени.</span>
+                <span>Изработено с ❤️ за българската традиция</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === Mobile Menu ===
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('mainNav');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            nav.classList.toggle('open');
+        });
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                nav.classList.remove('open');
+            });
+        });
+
+        // === Gallery Filters ===
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 50);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // === Lightbox Logic ===
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let currentIndex = 0;
+
+        const getVisibleItems = () => [...document.querySelectorAll('.gallery-item')].filter(i => i.style.display !== 'none');
+
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                const items = getVisibleItems();
+                currentIndex = items.indexOf(item);
+                updateLightbox();
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function updateLightbox() {
+            const items = getVisibleItems();
+            const img = items[currentIndex].querySelector('img');
+            const caption = items[currentIndex].querySelector('.caption');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showNext() {
+            const count = getVisibleItems().length;
+            currentIndex = (currentIndex + 1) % count;
+            updateLightbox();
+        }
+
+        function showPrev() {
+            const count = getVisibleItems().length;
+            currentIndex = (currentIndex - 1 + count) % count;
+            updateLightbox();
+        }
+
+        // Безопасни кликове
+        lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+        lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'ArrowRight') showNext();
+        });
+
+        // === Scroll Animations ===
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

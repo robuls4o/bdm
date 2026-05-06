@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Берковска Духова Музика — Официален сайт</title>
+    <!-- Шрифтове -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === ЦВЕТОВЕ И НАСТРОЙКИ === */
+        :root {
+            --burgundy: #6B1D2A;      
+            --burgundy-dark: #4A1019; 
+            --burgundy-light: #8B2E3D;
+            --gold: #C9A84C;          
+            --gold-light: #E8D48B;    
+            --cream: #FDF6E3;         
+            --cream-dark: #F5E6C8;
+            --dark: #1A1A1A;          
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(107, 29, 42, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--burgundy-dark);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ПЛЕТЕНИЦА (Декоративна лента) === */
+        .pletenitsa-strip {
+            height: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--burgundy) 0px,
+                var(--burgundy) 12px,
+                var(--gold) 12px,
+                var(--gold) 24px,
+                var(--burgundy-dark) 24px,
+                var(--burgundy-dark) 36px
+            );
+            width: 100%;
+        }
+
+        /* === НАВИГАЦИЯ === */
+        .top-bar {
+            background: var(--burgundy-dark);
+            color: var(--gold-light);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            line-height: 1.1;
+            color: var(--burgundy);
+        }
+        
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--burgundy-dark);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* === HERO СЕКЦИЯ (Водещият банер) === */
+        .hero {
+            /* Тук използваме снимката на оркестъра като фон */
+            background: linear-gradient(rgba(74, 16, 25, 0.8), rgba(74, 16, 25, 0.6)), url('https://static.wixstatic.com/media/520fb7_52d2e27e8c6048c79ad7af8370c4fa62~mv2.jpg/v1/fill/w_1920,h_1000,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-foto-2018_edited.jpg');
+            background-size: cover;
+            background-position: center top;
+            padding: 140px 0 100px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--gold);
+            color: var(--burgundy-dark);
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--gold);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--burgundy);
+        }
+
+        /* === СТАТИСТИКА === */
+        .stats-section {
+            background: var(--white);
+            padding: 50px 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-bottom: 4px solid var(--burgundy);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--burgundy);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            font-weight: 700;
+        }
+
+        /* === ИСТОРИЯ === */
+        .history-section {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .history-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .history-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .history-text p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .history-image {
+            position: relative;
+        }
+        
+        .history-image img {
+            border-radius: 4px;
+            box-shadow: 10px 10px 0 var(--gold);
+        }
+
+        /* === ГАЛЕРИЯ ПРЕГЛЕД === */
+        .gallery-preview {
+            background: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--burgundy-dark);
+            margin-bottom: 10px;
+        }
+        
+        .section-subtitle {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(74, 16, 25, 0.9));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* === ПОДНОЖИЕ === */
+        footer {
+            background: var(--burgundy-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+            border-top: 5px solid var(--gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-family: 'Merriweather', serif;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: rgba(255,255,255,0.7); }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* За момента скривам за по-лесно, може да се добави хамбургер */
+            .hero h2 { font-size: 2.2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .history-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: 15px; display: inline-block; }
+            .stats-section { margin-top: 0; width: 100%; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Декоративна лента горе -->
+    <div class="pletenitsa-strip"></div>
+
+    <!-- Горна лента за контакти -->
+    <div class="top-bar">
+        <div class="container">
+            📞 Поръчки и информация: <strong>+359 953 882 21</strong> &nbsp;|&nbsp; 📍 гр. Берковица
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-area">
+                <!-- Тук използваме твоето лого -->
+                <img src="logo.png" alt="Лого Берковска Духова Музика">
+                <div class="logo-text">
+                    <h1>Берковска Духова Музика</h1>
+                    <span>Основана през 1902 г.</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Начало</a>
+                <a href="zanash.html">За нас</a>
+                <a href="galeriya.html">Галерия</a>
+                <a href="zapytvanie.html">Запитване</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO Секция -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Живата традиция на Северозапада</h2>
+            <p>Повече от век звучим гордо и вдъхновено. Носим духа на българската традиция във всяка нота.</p>
+            <div class="hero-btns">
+                <a href="zapytvanie.html" class="btn">Наеми ни за сватба</a>
+                <a href="zanash.html" class="btn btn-outline">Нашата история</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <div class="container">
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>124</h3>
+                    <p>Години история</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10</h3>
+                    <p>Издадени диска</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Получени награди</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2000+</h3>
+                    <p>Изпълнения</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИСТОРИЯ (От сайта им) -->
+    <section class="history-section">
+        <div class="container">
+            <div class="history-grid">
+                <div class="history-text">
+                    <h2>От 1902 година</h2>
+                    <p>
+                        През 1902 година ентусиазирани млади интелектуалци от град Берковица сформират духов оркестър. Съставът се разраства и през годините е с различен статут - градски, военен, общински. Натрупва богат репертоар от увертюри, маршове, валсове, полки, мазурки, обработка на класическа музика и фолклор.
+                    </p>
+                    <p>
+                        От 1992 година, в духа на частната инициатива, се оформя съвременната <strong>Берковска Духова Музика</strong>. Репертоарът включва автентичен и обработен фолклор, маршове, класически пиеси и съвременни хитове.
+                    </p>
+                    <p style="font-style: italic; color: var(--burgundy);">
+                        "Винаги търсим нови и атрактивни форми на изява. Но никога не забравяме най-важното: непрекъсната, голяма балканска веселба."
+                    </p>
+                    <a href="zanash.html" style="color: var(--burgundy); font-weight: 700; border-bottom: 2px solid var(--gold);">Разгледай пълния архив →</a>
+                </div>
+                <div class="history-image">
+                    <!-- Снимка от изпълнение на сцената -->
+                    <img src="https://scontent.fsof11-1.fna.fbcdn.net/v/t39.30808-6/471366019_1776136562926807_2285160825834346408_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_ohc=VTm5hJn9DNMQ7kNvwFxYDLD&_nc_oc=Adr_8y3MRvkCv2zP0-seH0Pka1-GkXZv2rKPsusxIqo_QKYV1x3mxnqWyWiuZfZ35po&_nc_zt=23&_nc_ht=scontent.fsof11-1.fna&_nc_gid=q9I4wUvzlYzPv1QfTPv4nA&_nc_ss=7b2a8&oh=00_Af4JLOdON2kPxBHXjXEtI4c0isvQXOdvjEaJMfG6JNz0tw&oe=6A017AD3" alt="БДМ на сцена">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pletenitsa-strip"></div>
+
+    <!-- Галерия Преглед -->
+    <section class="gallery-preview">
+        <div class="container">
+            <span class="section-subtitle">Моменти от сцената</span>
+            <h2 class="section-title">Фестивали и изяви</h2>
+            
+            <div class="gallery-grid">
+                <!-- Снимка 1: НДК -->
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/520fb7_f2149994da7b41a89fb565eed8472e77~mv2.jpg/v1/fill/w_600,h_400,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-NDK-rep-2009.jpg" alt="НДК Изпълнение">
+                    <div class="gallery-caption">
+                        <h4>Изпълнение в НДК</h4>
+                        <small>Събиране на звездите</small>
+                    </div>
+                </div>
+                <!-- Снимка 2: Ветрове -->
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/520fb7_eb76e135e6544b53926378894dc89be9~mv2.jpg/v1/crop/x_238,y_159,w_996,h_865/fill/w_600,h_400,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/BDM-Vetrove-Bistritsa-fart.jpg" alt="Ветрове Бистрица">
+                    <div class="gallery-caption">
+                        <h4>Събитие "Ветрове"</h4>
+                        <small>Съвместно изпълнение</small>
+                    </div>
+                </div>
+                <!-- Снимка 3: БНТ -->
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/520fb7_93a0533527554e7baf48a0be36b4e0d5~mv2.jpg/v1/fill/w_600,h_400,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/%D0%91%D0%94%D0%9C%20-%20%D0%91%D0%9D%D0%A2%2031_12_2019.jpg" alt="БНТ 2019">
+                    <div class="gallery-caption">
+                        <h4>Годишен концерт БНТ</h4>
+                        <small>Нова година 2019</small>
+                    </div>
+                </div>
+            </div>
+            <br><br>
+            <a href="galeriya.html" class="btn" style="background:var(--burgundy); color:var(--white); border-color:var(--burgundy);">Виж цялата галерия</a>
+        </div>
+    </section>
+
+    <!-- CTA Секция -->
+    <section class="hero" style="padding: 60px 0; background: linear-gradient(rgba(107, 29, 42, 0.9), rgba(74, 16, 25, 0.9)), var(--burgundy);">
+        <div class="container hero-content">
+            <h2 style="font-size: 2.5rem;">Искате ли музиката ни на вашето събитие?</h2>
+            <p style="color: #ddd; font-size: 1.1rem;">Свържете се с нас за поръчки, запитвания и информация за предстоящите изяви.</p>
+            <a href="zapytvanie.html" class="btn" style="background:var(--gold); color:var(--burgundy-dark);">Изпратете запитване</a>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>За Нас</h4>
+                    <p style="font-size:0.9rem; line-height:1.8; color: #ccc;">
+                        Берковската духова музика е един от най-старите оркестри по нашите земи. Повече от век съхраняваме и развиваме богатата традиция на духовата музика в Северозападна България.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Начало</a></li>
+                        <li><a href="zanash.html">За нас</a></li>
+                        <li><a href="galeriya.html">Галерия</a></li>
+                        <li><a href="zapytvanie.html">Запитване</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul>
+                        <li>📍 гр. Берковица, обл. Монтана</li>
+                        <li>📞 +359 953 882 21</li>
+                        <li>✉️ info@showbdm.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pletenitsa-strip" style="margin-bottom:20px; opacity:0.5;"></div>
+            <div class="copyright">
+                &copy; 2024 Берковска духова музика. Всички права запазени. Изработено от BEJOVO.EU за българската традиция.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
